@@ -43,6 +43,10 @@ For more information on the actual query, consult the NewsAPI documentation.
 
 After sending a query, the program (downloads, then) extracts the information and writes it into the DB. You can use DB Admin software like DBeaver to check the results coming in.
 
+## Other repositories
+
+My two other repositories newsmap-api and newsmap-map are required to display the data gathered through this program
+
 ## Important Disclaimer
 
 This project is not intended to maliciously scrape news from the internet and it should not be used for this purpose.
