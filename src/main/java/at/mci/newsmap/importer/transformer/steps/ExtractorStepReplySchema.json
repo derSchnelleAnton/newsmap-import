@@ -1,0 +1,184 @@
+{
+  "type": "object",
+  "required": [
+    "category",
+    "articleType",
+    "publishingDate",
+    "languageCode",
+    "tags",
+    "authors",
+    "headline",
+    "summary",
+    "locations",
+    "sourceName"
+  ],
+  "properties": {
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z\\s]+$",
+        "maxLength": 15,
+        "minLength": 3
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "description": "Tags with which the article can be found by or grouped by.",
+      "uniqueItems": true
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "fullName",
+          "lastName",
+          "firstName"
+        ],
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "The full name of the author, consisting of first and last name."
+          },
+          "lastName": {
+            "type": "string",
+            "description": "The last name of the author."
+          },
+          "firstName": {
+            "type": "string",
+            "description": "The first name of the author."
+          }
+        }
+      },
+      "minItems": 1,
+      "description": "The authors of the article. Each author must have at least a fullName field.",
+      "uniqueItems": true
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 400,
+      "minLength": 100,
+      "description": "A summary of the contents of the news article."
+    },
+    "category": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "Career",
+          "Celebs",
+          "Culture",
+          "Economy",
+          "Education",
+          "Entertainment",
+          "Environment",
+          "Health",
+          "International Relations",
+          "Media and Communication",
+          "Mobility",
+          "Nature",
+          "Politics",
+          "Science and Technology",
+          "Society",
+          "Sports",
+          "Travel"
+        ],
+        "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "description": "This field is meant for the category the article in question belongs to.",
+      "uniqueItems": true
+    },
+    "headline": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 40,
+      "description": "A newly generated headline"
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "location",
+          "locationType"
+        ],
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "The location or setting of the article."
+          },
+          "locationType": {
+            "enum": [
+              "country",
+              "city",
+              "region"
+            ],
+            "type": "string",
+            "description": "The type of the location"
+          }
+        }
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "description": "The locations relevant to the article. Each location must have a location and locationType field.",
+      "uniqueItems": true
+    },
+    "sourceName": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 2,
+      "description": "The source of the text, for example, the news website it was published on."
+    },
+    "articleType": {
+      "enum": [
+        "News",
+        "Report",
+        "Interview",
+        "Opinion",
+        "Letter to the Editor",
+        "Investigation",
+        "Review",
+        "Preview",
+        "Guide",
+        "Satire"
+      ],
+      "type": "string",
+      "description": "This field is meant for the type of the article in question, e.g. news article or rss feed."
+    },
+    "languageCode": {
+      "enum": [
+        "en",
+        "zh",
+        "es",
+        "hi",
+        "ar",
+        "bn",
+        "ru",
+        "pt",
+        "fr",
+        "ur",
+        "id",
+        "de",
+        "ja",
+        "sw",
+        "mr",
+        "te",
+        "ta",
+        "ko",
+        "vi",
+        "fa"
+      ],
+      "type": "string",
+      "maxLength": 2,
+      "minLength": 2,
+      "description": "The language the content was published in."
+    },
+    "publishingDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The date the content was published on."
+    }
+  },
+  "additionalProperties": false
+}

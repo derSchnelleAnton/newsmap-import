@@ -1,0 +1,54 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Maven
+target/
+pom.xml.versionsBackup
+dependency-reduced-pom.xml
+buildNumber.properties
+maven-archiver/
+
+# Gradle
+build/
+.gradle/
+gradle-app.setting
+local.properties
+settings.local.php
+gradlew
+gradlew.bat
+
+# Spring Boot
+application.properties
+application.yml
+application-*.properties
+application-*.yml
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Logs
+*.log
+log/
+logs/
+**/*.log
+
+
+*application.properties*

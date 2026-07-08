@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "required": [
+    "locationName",
+    "locationType",
+    "longitude",
+    "latitude",
+    "locationCountry"
+  ],
+  "properties": {
+    "latitude": {
+      "type": "number",
+      "description": "The latitude of the location in question."
+    },
+    "longitude": {
+      "type": "number",
+      "description": "The longitude of the location in question."
+    },
+    "locationName": {
+      "type": "string",
+      "description": "The name of the location in question."
+    },
+    "locationType": {
+      "type": "string",
+      "description": "The type of the location in question."
+    },
+    "locationCountry": {
+      "type": "string",
+      "description": "The country of the location."
+    }
+  }
+}
